@@ -1,0 +1,13 @@
+{% extends "projects/base.html" %}
+{% block project_title %} Create Project {% endblock project_title%}
+
+{% block project_content %}
+<div>
+    <h1>Create a Project</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+        {{form}}
+        <button>Submit</button>
+    </form>
+</div>
+{% endblock project_content %}

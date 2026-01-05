@@ -1,0 +1,18 @@
+{% extends "users/base.html" %}
+
+{% block users_title %}
+Register
+{% endblock users_title%}
+
+{% block users_content %}
+<div>
+    <h2>
+        Register New User
+    </h2>
+    <form action="" method="post">
+        {% csrf_token %}
+        {{form}}
+        <button>Submit</button>
+    </form>
+</div>
+{% endblock users_content %}

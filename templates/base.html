@@ -1,0 +1,59 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %} {% endblock title %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+  <header>
+    <nav class="nav-bar">
+      <h1><a href="{% url 'home' %}"> ProjectManager</a></h1>
+      <ul class="nav-items">
+        <li><a href="{% url 'projects:list' %}">󱃔 Projects</a></li>
+        {% if user.is_authenticated %}
+        <form action="{% url 'users:logout' %}" method="post">
+          {% csrf_token %}
+          <button class="logout-btn">󰍃 Logout</button>
+        </form>
+        <li><a href=""> {{ user.username }}</a></li>
+        {% else %}
+        <li><a href="{% url 'users:login' %}">󰍂 Login</a></li>
+        <li><a href="{% url 'users:register' %}"> Register</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+  <main>
+    {% block content %}
+    {% endblock content %}
+  </main>
+  <script>
+    console.log("Js has loaded")
+    const project_delete_btn = document.querySelectorAll(".project-delete-btn")
+    const delete_modal_container = document.querySelector(".delete-modal-container")
+    const deleteForm = document.getElementById("delete-form")
+    // const confirm_delete = document.querySelector(".confirm-delete")
+    const cancel_delete = document.querySelector(".cancel-delete")
+
+    project_delete_btn.forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault()
+        console.log("delete btn clicked");
+        const projectID = btn.dataset.projectId
+        deleteForm.action = `/projects/${projectID}/delete/`
+        delete_modal_container.classList.add("show")
+      })
+    })
+    cancel_delete.addEventListener("click", () => {
+      delete_modal_container.classList.remove("show")
+    })
+  </script>
+</body>
+
+</html>
