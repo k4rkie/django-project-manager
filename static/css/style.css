@@ -10,6 +10,33 @@ body{
     height: 100vh;
     width: 100vw;
 }
+textarea{
+    vertical-align: top;
+}
+button{
+    cursor: pointer;
+}
+.message{
+    position: fixed;
+    bottom : 1rem;
+    right: 1rem;
+    padding: 1rem 2rem;
+    border-radius: 6px;
+    background-color: #212434;
+    text-align: center;
+    font-weight: bold;
+    pointer-events: none;
+    transition: opacity 0.3s ease-out;
+}
+.message.success{
+    box-shadow: 0 0 6px rgba(53, 173, 32, 0.57);
+    border: 2px solid rgb(53, 173, 32);
+    color: rgb(53, 173, 32);
+}
+.message.error{
+    border: 2px solid rgb(218, 18, 48);
+    color: rgb(218, 18, 48);
+}
 h1, h2{
     font-size: 2rem;
 }
@@ -23,19 +50,24 @@ a{
 .nav-bar a:hover{
     color: rgba(255, 255, 255, 0.66);
 }
-.nav-bar, .nav-items{
-    padding: 0.5rem 1rem;
+.nav-bar{
+    padding: 0.5rem 1.2rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
     background-color: blueviolet;
 }
+.nav-items{
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
 .nav-bar a{
     color: white;
     font-weight: bold;
 }
-.base-projects-container, .base-users-container{
+.base-projects-container{
     height: 100vh;
     width: 100vw;
     display: flex;
@@ -117,6 +149,25 @@ a{
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 12px;
+}
+.cta-btns{
+    margin-top: 0.7rem;
+}
+.cta-btns a{
+    color: white;
+    margin: 0.8rem;
+}
+.cta-btns .cta-login{
+    background-color: blueviolet;
+    padding: 0.46rem 1.86rem;
+    border-radius: 6px;
+    border: none;
+}
+.cta-btns .cta-register{  
+    padding: 0.4rem 0.8rem;
+    border: 1px solid white;
+    border-radius: 6px;
 }
 .delete-modal-container{
     background-color: #212434bc;
@@ -152,6 +203,7 @@ a{
     border-radius: 6px;
     font-weight: bold;
     font-family: inherit;
+    cursor: pointer;
 }
 .confirm-delete{
     background-color: rgb(218, 18, 48);
@@ -166,4 +218,92 @@ a{
 .delete-modal p{
     margin: 10px 0;
     opacity: 0.8;
+}
+.base-users-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+}
+.login-form-container{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border: 2px solid white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.355);
+}
+.login-form{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+}
+.login-form button{
+    background-color: blueviolet;
+    padding: 0.46rem 1.86rem;
+    border-radius: 6px;
+    border: none;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    width: 100%;
+}
+.login-form input{
+    margin-top: 8px;
+    margin-bottom: 8px;
+    width: 250px;
+    padding: 0.4rem 0.2rem;
+}
+.register-form-container{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border: 2px solid white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.355);
+}
+.register-form{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+}
+.register-form button{
+    background-color: blueviolet;
+    padding: 0.46rem 1.86rem;
+    border-radius: 6px;
+    border: none;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    width: 100%;
+}
+.register-form input{
+    margin-top: 8px;
+    margin-bottom: 8px;
+    width: 300px;
+    padding: 0.4rem 0.2rem;
+}
+.main-project-detail-heading{
+    display: flex;
+    width: 100%;
+    padding: 1rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+}
+.main-project-detail-heading .task-create-btn{
+    color: white;
+    background-color: blueviolet;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    border-bottom: none;
+    font-weight: bold;
 }

@@ -33,6 +33,13 @@
     {% block content %}
     {% endblock content %}
   </main>
+  {% if messages %}
+  {% for message in messages %}
+  <div class="message {{ message.tags }}">
+    <p>{{message}}</p>
+  </div>
+  {% endfor %}
+  {% endif %}
   <script>
     console.log("Js has loaded")
     const project_delete_btn = document.querySelectorAll(".project-delete-btn")
@@ -53,6 +60,11 @@
     cancel_delete.addEventListener("click", () => {
       delete_modal_container.classList.remove("show")
     })
+    setTimeout(() => {
+      document.querySelectorAll('.message').forEach(msg => {
+        msg.style.opacity = '0';
+      });
+    }, 5000);
   </script>
 </body>
 

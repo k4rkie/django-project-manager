@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth import login, logout
+from django.contrib.auth.views import LoginView
 
 def register_user(request):
     if request.method == "POST":
@@ -13,15 +14,19 @@ def register_user(request):
     return render(request, 'users/register.html', {"form":form})
 
 
-def login_user(requset):
-    if requset.method == "POST":
-        form = AuthenticationForm(data=requset.POST)
+def login_user(request):
+    next_url = request.GET.get("next")
+    if request.method == "POST":
+        form = AuthenticationForm(data=request.POST)
         if form.is_valid():
-            login(requset, form.get_user())
-            return redirect("home")
+            login(request, form.get_user())
+            if next_url:
+                return redirect(next_url)
+            else: 
+                return redirect("home")
     else:
         form = AuthenticationForm()
-    return render(requset, 'users/login.html', {"form":form})
+    return render(request, 'users/login.html', {"form":form, "next": next_url})
             
 def logout_user(request):
     if request.method == "POST":

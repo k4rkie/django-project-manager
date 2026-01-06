@@ -5,14 +5,31 @@ Register
 {% endblock users_title%}
 
 {% block users_content %}
-<div>
+<div class="register-form-container">
     <h2>
         Register New User
     </h2>
-    <form action="" method="post">
+    <form action="" method="post" class="register-form">
         {% csrf_token %}
-        {{form}}
-        <button>Submit</button>
+        <div class="input-field">
+            {{form.username.label_tag}}
+            <br>
+            {{form.username}}
+            {{form.username.errors}}
+        </div>
+        <div class="input-field">
+            {{form.password1.label_tag}}
+            <br>
+            {{form.password1}}
+            {{form.password1.errors}}
+        </div>
+        <div class="input-field">
+            {{form.password2.label_tag}}
+            <br>
+            {{form.password2}}
+            {{form.password2.errors}}
+        </div>
+        <button type="submit" class="register-btn">Submit</button>
     </form>
 </div>
 {% endblock users_content %}

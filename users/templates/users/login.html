@@ -5,13 +5,25 @@ Login
 {% endblock users_title%}
 
 {% block users_content %}
-<div>
+<div class="login-form-container">
     <h2>
         Login New User
     </h2>
-    <form action="" method="post">
+    <form action="" method="post" class="login-form">
         {% csrf_token %}
-        {{form}}
+        <div class="input-field">
+            {{form.username.label_tag}}
+            <br>
+            {{form.username}}
+            {{form.username.errors}}
+        </div>
+        <div class="input-field">
+            {{form.password.label_tag}}
+            <br>
+            {{form.password}}
+            {{form.password.errors}}
+        </div>
+        <input type="hidden" name="next" value="{{ next }}" class="login-btn">
         <button>Login</button>
     </form>
 </div>
