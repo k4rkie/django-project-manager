@@ -15,17 +15,21 @@ def register_user(request):
 
 
 def login_user(request):
-    next_url = request.GET.get("next")
+    if request.user.is_authenticated:
+        return redirect("home")
+
+    next_url = request.GET.get("next") or request.POST.get("next")
+
     if request.method == "POST":
         form = AuthenticationForm(data=request.POST)
         if form.is_valid():
             login(request, form.get_user())
             if next_url:
                 return redirect(next_url)
-            else: 
-                return redirect("home")
+            return redirect("home")
     else:
         form = AuthenticationForm()
+
     return render(request, 'users/login.html', {"form":form, "next": next_url})
             
 def logout_user(request):

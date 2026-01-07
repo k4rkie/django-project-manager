@@ -2,12 +2,25 @@
 {% block project_title %} Create Project {% endblock project_title%}
 
 {% block project_content %}
-<div>
+<div class="main-create-project-container">
+    <div class="create-project-form-container">
     <h1>Create a Project</h1>
-    <form action="" method="post">
+    <form action="" method="post" class="create-project-form">
         {% csrf_token %}
-        {{form}}
-        <button>Submit</button>
+        <div class="input-field">
+            {{form.name.label_tag}}
+            <br>
+            {{form.name}}
+            {{form.name.errors}}
+        </div>
+        <div class="input-field">
+            {{form.description.label_tag}}
+            <br>
+            {{form.description}}
+            {{form.description.errors}}
+        </div>
+        <button type="submit">Create</button>
     </form>
+    </div>
 </div>
 {% endblock project_content %}

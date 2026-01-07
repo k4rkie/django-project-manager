@@ -2,12 +2,19 @@
 {% block project_title %} Add Task {% endblock project_title%}
 
 {% block project_content %}
-<div>
-    <h1>Add new task</h1>
-    <form action="" method="post">
+<div class="main-add-task-container">
+    <div class="add-task-form-container">
+    <h1>Add new task to {{ project.name }}</h1>
+    <form action="" method="post" class="add-task-form">
         {% csrf_token %}
-        {{form}}
-        <button>Submit</button>
+        <div class="field">
+            {{ form.name.label_tag }}
+            <br>
+            {{ form.name }}
+            {{ form.name.errors }}
+        </div>
+        <button type="submit">Add</button>
     </form>
+    </div>
 </div>
 {% endblock project_content %}

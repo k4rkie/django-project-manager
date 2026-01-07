@@ -2,12 +2,25 @@
 {% block project_title %} Edit Project {% endblock project_title%}
 
 {% block project_content %}
-<div class="edit-project-container">
+<div class="main-edit-project-container">
+    <div class="edit-project-form-container">
     <h1>Edit Project</h1>
-    <form action="" method="post">
+    <form action="" method="post" class="edit-project-form">
         {% csrf_token %}
-        {{form}}
+        <div class="field">
+            {{ form.name.label_tag }}
+            <br>
+            {{ form.name }}
+            {{ form.name.errors }}
+        </div>
+        <div class="field">
+            {{ form.description.label_tag }}
+            <br>
+            {{ form.description }}
+            {{ form.description.errors }}
+        </div>
         <button type="submit">Save</button>
     </form>
+    </div>
 </div>
 {% endblock project_content %}

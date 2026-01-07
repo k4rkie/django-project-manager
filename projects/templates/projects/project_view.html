@@ -20,6 +20,11 @@
             </a>
         </h3>
         <p>{{ project.description }}</p>
+        {% if project.updated_at|timesince == "0 minutes" %}
+        <p class="project-updated-time">Just updated</p>
+        {% else %}
+        <p class="project-updated-time">Updated {{ project.updated_at|timesince }} ago</p>
+        {% endif %}
         <div class="project-manage-btn">
             <a title="Edit" class="project-edit-btn" href="{% url 'projects:edit' project.id %}">  </a>
             <a title="Delete" class="project-delete-btn" data-project-id="{{ project.id }}"> 󰆴 </a>

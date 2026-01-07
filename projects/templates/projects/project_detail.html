@@ -5,9 +5,33 @@
 <div class="main-project-detail-heading">
     <div>
         <h2>{{ project.name }}</h2>
+        <p>{{ project.description }}</p>
     </div>
-    <a class="task-create-btn" href="{% url 'projects:create' %}"> Add Task </a>
+    <a class="task-create-btn" href="{% url 'projects:add_task' project.id %}"> Add Task </a>
 </div>
 <div class="main-project-detail-container">
+    <div class="main-task-container">
+        {% if tasks %}
+        {% for task in tasks %}
+        <div class="task-card">
+            <p>{{ forloop.counter }}.</p>
+            <form class="task-item-form" action="{% url 'projects:toggle_task' project.id task.id %}" method="post">
+                {% csrf_token %}
+                <label>
+                    <input type="checkbox" 
+                    name="completed" 
+                    onchange="this.form.submit()" 
+                    {% if task.completed %} checked {% endif %}>
+                    {{ task.name }}
+                </label>
+            </form>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="no-tasks">
+            <p>You currently have no tasks.</p>
+        </div>
+        {% endif %}
+    </div>
 </div>
 {% endblock project_content %}
